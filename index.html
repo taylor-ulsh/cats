@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet at Your Own Risk · Taylor Ulsh</title>
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // copied from main site: picks the language before the page is drawn
+    (function () {
+      var lang = null;
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'da' || saved === 'en') lang = saved;
+      } catch (e) {}
+      if (!lang) {
+        var prefs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < prefs.length && !lang; i++) {
+          var code = String(prefs[i]).slice(0, 2).toLowerCase();
+          if (code === 'da' || code === 'en') lang = code;
+        }
+      }
+      document.documentElement.lang = lang || 'en';
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="https://ulsh.dk/">~/ulsh<span class="accent">.dk_</span></a>
+      <nav class="site-nav" aria-label="Menu">
+        <a href="https://ulsh.dk/#about"><span lang="da">Om mig</span><span lang="en">About</span></a>
+        <a href="https://ulsh.dk/#lab"><span lang="da">Lab-notesbog</span><span lang="en">Lab notebook</span></a>
+        <a href="https://ulsh.dk/#mystery"><span lang="da">Mysterie</span><span lang="en">Mystery</span></a>
+        <a href="https://ulsh.dk/#contact"><span lang="da">Kontakt</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Sprog / Language">
+        <button type="button" data-set-lang="da" aria-label="Dansk">DA</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="game">
+    <div class="wrap">
+      <p class="section-label">SELECT * FROM cats;</p>
+      <h1><span lang="da">Klap på eget ansvar</span><span lang="en">Pet at your own risk</span></h1>
+      <p class="lede"><span lang="da">Klap katten med musen eller fingeren. Fra hovedet mod halen er skønt. Mod hårene, på halen eller på maven er et sats, og for meget af det gode ender med tænder. Træk hånden til dig, når du ser tegnene.</span><span lang="en">Stroke the cat with your mouse or finger. Head to tail is nice. Against the fur, the tail or the belly is a gamble, and too much of a good thing ends in teeth. Pull away when you see the signs.</span></p>
+
+      <div class="stagebox" id="box">
+<svg id="stage" viewBox="0 0 600 380" role="img" aria-label="A cat lying on a rug, waiting to be petted">
+  <rect class="wall" width="600" height="380"/>
+  <rect class="wall2" y="250" width="600" height="130"/>
+  <!-- Claw scratches on the wall, behind the cat -->
+  <g class="scratches">
+    <g transform="translate(40 150) rotate(-14)"><path d="M0 0 q4 22 2 44 M10 -3 q4 24 2 48 M20 0 q3 20 1 40"/></g>
+    <g transform="translate(398 124) rotate(10) scale(.75)"><path d="M0 0 q4 20 2 40 M10 -3 q4 22 2 44 M20 1 q3 18 1 36"/></g>
+  </g>
+  <!-- Window: a night sky, matching the dark room -->
+  <g transform="translate(238 18)">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1426"/><stop offset="1" stop-color="#1c2a44"/></linearGradient></defs>
+    <rect class="pframe" width="86" height="92" rx="3"/>
+    <rect x="7" y="7" width="72" height="78" fill="url(#sky)"/>
+    <g class="pin">
+      <path d="M58 22 a10 10 0 1 1 -9 -12 a8 8 0 1 0 9 12Z" fill="#e9dfb8"/>
+      <g fill="#cfd8e6"><circle cx="18" cy="16" r="1.1"/><circle cx="30" cy="30" r=".9"/><circle cx="16" cy="50" r="1"/><circle cx="66" cy="44" r="1.1"/><circle cx="44" cy="62" r=".8"/><circle cx="24" cy="70" r="1"/><circle cx="68" cy="70" r=".9"/></g>
+      <path d="M7 85 L7 74 Q20 70 30 75 Q44 68 58 74 Q70 70 79 74 L79 85Z" fill="#141e30"/>
+    </g>
+    <path d="M43 7 V85 M7 46 H79" stroke="#2a3342" stroke-width="5"/>
+    <rect x="7" y="7" width="72" height="78" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <rect class="pframe" x="-6" y="88" width="98" height="8" rx="2"/>
+  </g>
+  <!-- More wall art, kept small and muted -->
+  <g transform="translate(26 36)"><!-- fish skeleton (the old fish picture, eaten) -->
+    <rect class="pframe" width="74" height="50" rx="4"/>
+    <rect class="pbg" x="6" y="6" width="62" height="38"/>
+    <g class="pin bone">
+      <path d="M16 25 L52 25 M24 18 L27 25 L24 32 M31 17 L34 25 L31 33 M38 18 L41 25 L38 32 M45 19 L47 25 L45 31"/>
+      <path class="bonefill" d="M52 25 L60 17 L60 33Z M10 25 Q14 17 20 19 L20 31 Q14 33 10 25Z"/>
+      <circle cx="15" cy="24" r="1.4" fill="#3a3346"/>
+    </g>
+  </g>
+  <g transform="translate(372 70)"><!-- paw print in a round frame -->
+    <circle class="pframe" r="22"/>
+    <circle class="pbg" r="17"/>
+    <g class="pin" fill="#d9a3ab">
+      <ellipse cy="4" rx="7" ry="5.5"/><ellipse cx="-8" cy="-4" rx="2.6" ry="3.2"/><ellipse cx="-3" cy="-8.5" rx="2.6" ry="3.2"/><ellipse cx="3" cy="-8.5" rx="2.6" ry="3.2"/><ellipse cx="8" cy="-4" rx="2.6" ry="3.2"/>
+    </g>
+  </g>
+  <!-- Wall picture: a small, muted royal portrait of the current cat, painted look (uses its coat colours) -->
+  <g id="portrait" transform="translate(452 40) scale(.68)">
+    <defs>
+      <clipPath id="pclip"><rect x="8" y="8" width="134" height="96"/></clipPath>
+      <radialGradient id="oilbg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#5b4838"/><stop offset="1" stop-color="#241b20"/></radialGradient>
+      <radialGradient id="varnish" cx=".5" cy=".45" r=".7"><stop offset=".55" stop-color="#140a02" stop-opacity="0"/><stop offset="1" stop-color="#140a02" stop-opacity=".6"/></radialGradient>
+      <filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .7  0 0 0 -1.6 1.15"/></filter>
+    </defs>
+    <rect class="pframe" width="150" height="112" rx="6"/>
+    <g clip-path="url(#pclip)">
+      <rect x="8" y="8" width="134" height="96" fill="url(#oilbg)"/>
+      <g class="pin" filter="url(#brush)">
+        <path class="robe" d="M24 106 Q30 78 75 76 Q120 78 126 106Z"/>
+        <path d="M52 80 Q75 96 98 80" fill="none" stroke="#c9a24a" stroke-width="2.2"/>
+        <circle class="pgold" cx="75" cy="92" r="4.5"/>
+        <path d="M111 104 L118 44" stroke="#b48d3c" stroke-width="3.4" stroke-linecap="round"/>
+        <circle class="pgold" cx="118.5" cy="40" r="5"/>
+        <path class="pgold" d="M118.5 31 v4 M116.5 33 h4" stroke-width="1.6"/>
+        <ellipse class="pawc" cx="112" cy="88" rx="8" ry="6"/>
+        <path class="pline" d="M108 85.5 v3 M112 84.5 v3.5 M116 85.5 v3"/>
+        <path class="ear" d="M56 48 L53 22 L71 37Z M94 48 L97 22 L79 37Z"/>
+        <path class="pink" d="M58 42 L56 27 L67 37Z M92 42 L94 27 L83 37Z"/>
+        <circle class="c" cx="75" cy="56" r="23"/>
+        <path class="calico-only" fill="var(--p1)" d="M55 46 q8 -15 21 -13 q2 13 -6 19 q-11 4 -15 -6Z"/>
+        <path class="calico-only" fill="var(--p2)" d="M84 36 q10 2 13 12 q-4 6 -10 3 q-5 -6 -3 -15Z"/>
+        <path class="bicolor-only" fill="var(--cl)" d="M53 64 Q58 55 66 57 Q69 48 71 40 Q73 34 75.5 33 Q76 45 79 52 Q87 55 97 60 Q97 72 88 77 Q75 82 62 77 Q53 72 53 64Z"/>
+        <ellipse class="cl" cx="75" cy="66" rx="11" ry="7.5"/>
+        <ellipse class="siamese-only" cx="75" cy="61" rx="15" ry="14" fill="url(#mask)"/>
+        <ellipse class="peye" cx="66" cy="55" rx="5.5" ry="4.5"/><ellipse class="peye" cx="84" cy="55" rx="5.5" ry="4.5"/>
+        <ellipse cx="67" cy="56.5" rx="1.6" ry="2.6" fill="#111"/><ellipse cx="85" cy="56.5" rx="1.6" ry="2.6" fill="#111"/>
+        <path class="c" d="M60 55.2 a6 5 0 0 1 12 0Z M78 55.2 a6 5 0 0 1 12 0Z"/>
+        <path class="pline" d="M60 55.2 h12 M78 55.2 h12"/>
+        <path class="pink" d="M72.5 62 h5 l-2.5 3Z"/>
+        <path class="pline" d="M70.5 67.5 q2.2 2.4 4.5 0 q2.3 2.4 4.5 0"/>
+        <path class="pgold" d="M61 37 L58 19 L67 28 L75 14 L83 28 L92 19 L89 37Z"/>
+      </g>
+      <rect x="8" y="8" width="134" height="96" filter="url(#grain)" opacity=".22"/>
+      <rect x="8" y="8" width="134" height="96" fill="url(#varnish)"/>
+    </g>
+    <rect x="6.5" y="6.5" width="137" height="99" fill="none" stroke="#8a7340" stroke-width="1.6" opacity=".7"/>
+  </g>
+  <ellipse class="rug" cx="320" cy="328" rx="300" ry="58"/>
+  <ellipse class="rug2" cx="320" cy="328" rx="262" ry="44"/>
+  <g transform="translate(62 330)"><circle class="yarn" r="22"/><path class="yl" d="M-16 -10 Q0 4 16 -12 M-20 4 Q0 18 20 2 M-8 -20 Q4 0 -4 20"/><path class="yl" d="M18 12 Q40 30 70 22" stroke-width="3"/></g>
+
+  <defs>
+    <clipPath id="bodyclip"><ellipse cx="455" cy="262" rx="72" ry="58"/><ellipse cx="325" cy="250" rx="175" ry="76"/></clipPath>
+    <clipPath id="headclip"><circle r="72"/></clipPath>
+    <radialGradient id="mask"><stop offset="0" style="stop-color:var(--pt)" stop-opacity=".95"/><stop offset=".6" style="stop-color:var(--pt)" stop-opacity=".8"/><stop offset="1" style="stop-color:var(--pt)" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g id="cat">
+    <ellipse class="shadow" cx="330" cy="322" rx="205" ry="16"/>
+    <g id="tail"><path class="tailp" d="M495 282 C551 302 580 246 559 198 C549 178 528 182 534 206"/></g>
+    <g id="body">
+      <ellipse class="c" cx="455" cy="262" rx="72" ry="58"/>
+      <ellipse class="c" cx="325" cy="250" rx="175" ry="76"/>
+      <g class="calico-only" clip-path="url(#bodyclip)">
+        <path fill="var(--p1)" d="M228 192 q42 -32 92 -10 q20 32 -10 56 q-52 16 -82 -10Z"/>
+        <path fill="var(--p2)" d="M352 198 q40 -26 72 0 q10 32 -26 42 q-42 4 -46 -42Z"/>
+        <path fill="var(--p1)" d="M432 214 q46 -20 76 22 q4 40 -40 44 q-46 -10 -36 -66Z"/>
+      </g>
+      <g class="bicolor-only" clip-path="url(#bodyclip)" fill="var(--cl)">
+        <path d="M140 228 Q190 214 236 236 Q262 270 250 330 L140 330Z"/>
+        <path d="M296 182 q18 22 10 52 q-6 30 6 62 l-20 0 q-12 -32 -4 -62 q6 -28 -10 -50Z"/>
+      </g>
+      <ellipse class="cl" cx="315" cy="298" rx="125" ry="25"/>
+      <g class="stripes"><path d="M262 180 q12 26 0 50"/><path d="M308 175 q12 28 0 54"/><path d="M354 176 q12 28 0 54"/><path d="M400 182 q12 26 0 48"/><path d="M450 212 q16 20 6 44"/></g>
+      <ellipse class="pawl" cx="472" cy="312" rx="44" ry="14"/>
+    </g>
+    <ellipse class="pawc" cx="242" cy="314" rx="40" ry="15"/>
+    <ellipse class="pawl" cx="186" cy="307" rx="44" ry="17"/>
+    <g id="head" transform="translate(165 205)"><g id="headIn">
+      <g id="earL"><path class="ear" d="M-58 -30 L-60 -108 L-8 -66Z"/><path class="pink" d="M-50 -44 L-52 -92 L-22 -66Z"/></g>
+      <g id="earR"><path class="ear" d="M8 -66 L60 -108 L58 -30Z"/><path class="pink" d="M22 -66 L52 -92 L50 -44Z"/></g>
+      <circle class="c" r="72"/>
+      <g class="calico-only" clip-path="url(#headclip)">
+        <path fill="var(--p1)" d="M-74 -58 q30 -22 56 0 q6 30 -14 46 q-36 10 -46 -10Z"/>
+        <path fill="var(--p2)" d="M20 -76 q36 0 56 30 q-4 26 -30 20 q-32 -14 -26 -50Z"/>
+      </g>
+      <path class="bicolor-only" clip-path="url(#headclip)" fill="var(--cl)" d="M-74 24 Q-62 2 -34 8 Q-20 -6 -17 -36 Q-12 -66 -2 -74 Q4 -44 9 -14 Q28 2 58 10 Q74 22 74 40 L74 80 L-74 80Z"/>
+      <ellipse class="cl" cy="28" rx="35" ry="23"/>
+      <ellipse class="siamese-only" cy="16" rx="48" ry="44" fill="url(#mask)"/>
+      <g class="stripes"><path d="M-14 -68 q5 16 0 30"/><path d="M0 -71 v32"/><path d="M14 -68 q-5 16 0 30"/></g>
+      <g id="openEyes">
+        <g transform="translate(-28 -6)"><ellipse id="eL" class="eyeW" rx="15" ry="12"/><ellipse id="pL" class="pupil" rx="4" ry="10"/></g>
+        <g transform="translate(28 -6)"><ellipse id="eR" class="eyeW" rx="15" ry="12"/><ellipse id="pR" class="pupil" rx="4" ry="10"/></g>
+      </g>
+      <path id="shutEyes" class="line" d="M-42 -6 q14 9 28 0 M14 -6 q14 9 28 0" style="display:none"/>
+      <path class="pink" d="M-7 14 L7 14 L0 22Z"/>
+      <path id="mouth" class="line" d="M-13 30 Q-6 38 0 27 Q6 38 13 30"/>
+      <g id="openMouth" style="display:none"><ellipse class="mouthIn" cy="37" rx="16" ry="13"/><path fill="#fff" d="M-11 26 l3 11 l3 -11Z M5 26 l3 11 l3 -11Z"/></g>
+      <path class="wh" d="M-32 27 L-82 18 M-32 34 L-84 36 M32 27 L82 18 M32 34 L84 36"/>
+    </g></g>
+  </g>
+  <g id="fx"></g>
+  <g id="hand" style="display:none">
+    <g transform="translate(-6 -38)">
+      <rect class="hand" x="-26" y="-34" width="13" height="38" rx="6.5"/>
+      <rect class="hand" x="-12" y="-42" width="13" height="46" rx="6.5"/>
+      <rect class="hand" x="2" y="-40" width="13" height="44" rx="6.5"/>
+      <rect class="hand" x="16" y="-32" width="12" height="36" rx="6"/>
+      <path class="hand" d="M-28 -6 Q-30 30 0 32 Q30 32 30 -6 Z"/>
+      <path class="hand" d="M27 4 Q44 -10 48 -2 Q46 12 26 22Z"/>
+      <g id="marks" fill="#d7263d"></g>
+    </g>
+  </g>
+</svg>
+        <div class="flash" id="flash"></div>
+        <button id="wake" class="btn btn-primary wake" type="button"><span lang="da">Tryk for at vække katten</span><span lang="en">Tap to wake the cat</span></button>
+      </div>
+
+      <section class="panel">
+        <div class="card" aria-live="polite">
+          <p class="who" id="who"></p>
+          <p class="mood" id="mood"></p>
+          <p id="msg"></p>
+          <div class="meter" id="meter" hidden><i id="bar"></i></div>
+          <div class="controls">
+            <button id="newCat" class="btn btn-primary" type="button"><span lang="da">Ny kat</span><span lang="en">New cat</span></button>
+            <button id="snd" class="btn" type="button" aria-pressed="true"></button>
+            <label><input type="checkbox" id="showMeter"> <span lang="da">Vis surhedsmåler</span><span lang="en">Show grumpiness meter</span></label>
+          </div>
+          <p class="small" id="temper"></p>
+        </div>
+        <div class="card">
+          <dl class="stats">
+            <div><dt><span lang="da">Bid fået</span><span lang="en">Bites taken</span></dt><dd id="sBites">0</dd></div>
+            <div><dt><span lang="da">Bid undveget</span><span lang="en">Bites dodged</span></dt><dd id="sDodges">0</dd></div>
+            <div><dt><span lang="da">Klap i træk</span><span lang="en">Petting streak</span></dt><dd id="sStreak">0 s</dd></div>
+            <div><dt><span lang="da">Rekord</span><span lang="en">Best streak</span></dt><dd id="sBest">0 s</dd></div>
+          </dl>
+          <p class="small"><span lang="da">Tegn at holde øje med: en dirrende hale, ører der vender bagud og store øjne. En rigtig gnaven kat advarer dig måske slet ikke.</span><span lang="en">Signs to watch: a twitching tail, ears turning back, wide eyes. A really grumpy cat might not warn you at all.</span></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Taylor Ulsh · ulsh.dk</span>
+      <span lang="da">Ingen cookies og ingen sporing. Dit sprogvalg, din lydindstilling og din rekord gemmes kun i din egen browser.</span>
+      <span lang="en">No cookies and no tracking. Your language choice, sound setting and best streak are only stored in your own browser.</span>
+    </div>
+  </footer>
+
+  <script src="js/lang.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
