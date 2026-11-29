@@ -287,7 +287,11 @@ function strike(){
   if(near){
     stats.bites++;addBiteMark();
     box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
-    const f=$('flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),60);
+    // Safari on iPhone tints its top and bottom bars from fixed elements at the screen edges,
+    // and keeps that colour while the element exists, even at opacity 0. So the flash is only
+    // shown during the bite and hidden again once it has faded.
+    const f=$('flash');clearTimeout(f.hideT);f.hidden=false;f.classList.add('on');
+    setTimeout(()=>f.classList.remove('on'),60);f.hideT=setTimeout(()=>{f.hidden=true;},450);
     spawn(tx().chomp,P.x,P.y-50,'t-bang');chomp();
     say(S.random?'randomBite':'bite',cat.name);
   }else{
