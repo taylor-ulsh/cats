@@ -115,7 +115,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .wall { fill: var(--wall); } .wall2 { fill: var(--wall2); } .rug { fill: var(--rug); }
 .rug2 { fill: none; stroke: var(--rug2); stroke-width: 6; stroke-dasharray: 2 14; stroke-linecap: round; }
 /* Wall picture: kept muted so it reads as decor */
-.pframe { fill: #2a3342; stroke: var(--ink); stroke-width: 4; }
+.pframe { fill: var(--pframe, #2a3342); stroke: var(--ink); stroke-width: 4; }
+.mullion { stroke: var(--pframe, #2a3342); stroke-width: 5; }
+/* Daytime room (7:00-19:00 on the visitor's clock): set by game.js as .day on .stagebox */
+.stagebox.day { --wall: #d6c6a0; --wall2: #c6b28a; --rug: #34507a; --pframe: #6e5840; }
+.stagebox.day #cat.dark { filter: none; }
+.day-only { display: none; } .stagebox.day .day-only { display: inline; } .stagebox.day .night-only { display: none; }
 .pbg { fill: #3a3346; }
 .pin { opacity: .7; }
 .bone { fill: none; stroke: #e8e2d4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .bonefill { fill: #e8e2d4; stroke: none; }

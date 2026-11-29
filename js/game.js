@@ -265,7 +265,15 @@ svg.addEventListener('pointermove',e=>{
   if(P.last) stroke(p.x-P.last.x,p.y-P.last.y,p);
   P.last=p;P.x=p.x;P.y=p.y;
 });
-const away=()=>{P.in=false;P.last=null;$('hand').style.display='none'};
+/* Pulling the hand away. With a mouse, the hand hides when the pointer leaves the scene.
+   With a finger, the hand slides off the cat to a resting spot and stays visible,
+   so the bite marks can still be seen. */
+const REST={x:564,y:384}; // bottom-right corner, below the tail; all five bite-mark spots stay visible
+const away=e=>{
+  P.in=false;P.last=null;
+  if(e&&e.pointerType==='mouse'){P.rest=false;$('hand').style.display='none'}
+  else if(awake) P.rest=true;
+};
 svg.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse') away()});
 svg.addEventListener('pointercancel',away);
 svg.addEventListener('pointerleave',away);
@@ -357,6 +365,7 @@ function render(dt,petting){
   $('headIn').setAttribute('transform','translate('+hx.toFixed(1)+' '+hy.toFixed(1)+') rotate('+rot+') scale('+sc.toFixed(3)+')');
   const br=1+.012*Math.sin(S.t*2.2);
   $('body').setAttribute('transform','translate(325 250) scale(1 '+br.toFixed(4)+') translate(-325 -250)');
+  if(!P.in&&P.rest){const k=Math.min(1,dt*8);P.x+=(REST.x-P.x)*k;P.y+=(REST.y-P.y)*k}
   $('hand').setAttribute('transform','translate('+P.x.toFixed(1)+' '+P.y.toFixed(1)+')');
   for(const m of marks) if(m.life>0){m.life=Math.max(0,m.life-dt);m.g.style.opacity=Math.min(1,m.life/MARK_FADE).toFixed(3)}
   let h='';
@@ -379,6 +388,14 @@ $('wake').addEventListener('click',()=>{audio();awake=true;box.classList.add('aw
 setSound(soundOn);
 for(const ev of ['pointerdown','touchend','click','keydown']) document.addEventListener(ev,audio,{passive:true});
 $('showMeter').addEventListener('change',e=>{$('meter').hidden=!e.target.checked});
+/* Day or night room, from the visitor's own clock (day = 7:00-19:00).
+   For testing, add ?time=day or ?time=night to the address. */
+function updateDayNight(){
+  const force=new URLSearchParams(location.search).get('time');
+  const h=new Date().getHours();
+  box.classList.toggle('day',force?force==='day':h>=7&&h<19);
+}
+updateDayNight();setInterval(updateDayNight,60000);
 newCat();
 applyLang();
 requestAnimationFrame(frame);
