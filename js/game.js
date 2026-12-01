@@ -227,9 +227,20 @@ function addBiteMark(){marks[nextMark].life=MARK_STAY+MARK_FADE;nextMark=(nextMa
 const parts=[];
 let awake=false;
 
+/* "New cat" deals from a shuffled deck: every cat comes once, in a random order, before the deck is
+   reshuffled. So no cat is missing for long, and the same cat never comes twice in a row. */
+let deck=[];
+function nextName(){
+  if(!deck.length){
+    deck=names.slice();
+    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+    if(cat&&deck.length>1&&deck[deck.length-1]===cat.name) deck.unshift(deck.pop()); // not the same cat across a reshuffle
+  }
+  return deck.pop();
+}
 function newCat(){
   if(cat) saveBest();
-  let name=pick(names); while(cat&&name===cat.name) name=pick(names);
+  const name=nextName();
   const coat=pick(coats.filter(c=>c.name===name));
   cat={name,coat,patience:rnd(5,17),touchy:rnd(.7,1.5),rand:rnd(.008,.045),belly:Math.random()<.7,revealed:false};
   const g=svg.style; // coat colours for the cat and its portrait
