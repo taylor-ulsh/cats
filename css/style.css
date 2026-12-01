@@ -223,7 +223,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .wrap { padding-inline: 16px; }
-  /* One header line (logo, DA|EN, menu button); the links open in a panel below it, like on ulsh.dk */
+  /* One header line (logo, DA|EN, menu button); the links open in a panel below it, like on ulsh.dk.
+     Unlike ulsh.dk, the header scrolls away instead of staying pinned: Safari on iPhone colours the bar
+     behind the clock from whatever is at the top, and a pinned header hid the red flash when you're bitten. */
+  .site-header { position: relative; }
   .header-inner { gap: 8px; }
   .lang-toggle { margin-left: auto; }
   .lang-toggle button { min-width: 44px; min-height: 44px; }
