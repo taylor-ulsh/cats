@@ -151,16 +151,20 @@
   <g transform="translate(62 330)"><circle class="yarn" r="22"/><path class="yl" d="M-16 -10 Q0 4 16 -12 M-20 4 Q0 18 20 2 M-8 -20 Q4 0 -4 20"/><path class="yl" d="M18 12 Q40 30 70 22" stroke-width="3"/></g>
 
   <defs>
-    <clipPath id="bodyclip"><ellipse cx="455" cy="262" rx="72" ry="58"/><ellipse cx="325" cy="250" rx="175" ry="76"/></clipPath>
-    <clipPath id="headclip"><circle r="72"/></clipPath>
+    <!-- The cat's outlines, used both for drawing and for clipping the coat patterns -->
+    <path id="bodyShape" d="M158 300 C150 252 178 200 228 186 C260 178 292 190 322 204 C350 214 382 208 406 192 C432 174 464 166 494 174 C538 186 558 230 552 268 C546 306 516 328 470 328 L196 328 C174 328 162 316 158 300Z"/>
+    <path id="headShape" d="M0 -62 C34 -62 58 -46 66 -20 C70 -8 76 4 80 14 L90 18 L82 25 L89 33 L74 37 C60 53 34 61 0 61 C-34 61 -60 53 -74 37 L-89 33 L-82 25 L-90 18 L-80 14 C-76 4 -70 -8 -66 -20 C-58 -46 -34 -62 0 -62Z"/>
+    <clipPath id="bodyclip"><use href="#bodyShape"/></clipPath>
+    <clipPath id="headclip"><use href="#headShape"/></clipPath>
+    <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
     <radialGradient id="mask"><stop offset="0" style="stop-color:var(--pt)" stop-opacity=".95"/><stop offset=".6" style="stop-color:var(--pt)" stop-opacity=".8"/><stop offset="1" style="stop-color:var(--pt)" stop-opacity="0"/></radialGradient>
   </defs>
   <g id="cat">
-    <ellipse class="shadow" cx="330" cy="322" rx="205" ry="16"/>
-    <g id="tail"><path class="tailp" d="M495 282 C551 302 580 246 559 198 C549 178 528 182 534 206"/></g>
+    <ellipse class="shadow" cx="340" cy="324" rx="210" ry="15"/>
+    <!-- Tail: tapers to a rounded tip; game.js swings it around 495,282 -->
+    <g id="tail"><path class="tailf" d="M498 306 C556 318 598 284 592 234 C589 206 570 190 552 196 C538 201 540 218 553 221 C560 222 565 217 567 212 C574 238 568 272 534 288 C520 294 506 294 496 292Z"/></g>
     <g id="body">
-      <ellipse class="c" cx="455" cy="262" rx="72" ry="58"/>
-      <ellipse class="c" cx="325" cy="250" rx="175" ry="76"/>
+      <use href="#bodyShape" class="c"/>
       <g class="calico-only" clip-path="url(#bodyclip)">
         <path fill="var(--p1)" d="M228 192 q42 -32 92 -10 q20 32 -10 56 q-52 16 -82 -10Z"/>
         <path fill="var(--p2)" d="M352 198 q40 -26 72 0 q10 32 -26 42 q-42 4 -46 -42Z"/>
@@ -170,33 +174,55 @@
         <path d="M140 228 Q190 214 236 236 Q262 270 250 330 L140 330Z"/>
         <path d="M296 182 q18 22 10 52 q-6 30 6 62 l-20 0 q-12 -32 -4 -62 q6 -28 -10 -50Z"/>
       </g>
-      <ellipse class="cl" cx="315" cy="298" rx="125" ry="25"/>
-      <g class="stripes"><path d="M262 180 q12 26 0 50"/><path d="M308 175 q12 28 0 54"/><path d="M354 176 q12 28 0 54"/><path d="M400 182 q12 26 0 48"/><path d="M450 212 q16 20 6 44"/></g>
-      <ellipse class="pawl" cx="472" cy="312" rx="44" ry="14"/>
+      <g class="stripes" clip-path="url(#bodyclip)"><path d="M268 174 q14 24 2 52"/><path d="M314 180 q14 26 2 52"/><path d="M360 182 q14 26 2 50"/><path d="M406 178 q14 26 2 52"/><path d="M458 182 q18 22 8 50"/><path d="M500 196 q14 18 10 40"/></g>
+      <!-- light belly fur along the bottom -->
+      <path class="cl" clip-path="url(#bodyclip)" d="M190 326 C214 300 300 290 392 296 C430 299 452 308 466 326Z"/>
+      <!-- soft shading underneath and the line of the back leg, for some shape -->
+      <rect class="shade" clip-path="url(#bodyclip)" x="140" y="166" width="420" height="164"/>
+      <!-- back leg: the thigh line, then the lower leg folded forward along the floor, ending in a foot -->
+      <path class="fold" d="M444 300 C432 254 462 212 520 210"/>
+      <path class="c hind" d="M534 290 C540 316 522 330 496 330 L452 330 C440 330 436 318 446 310 C462 300 500 302 534 290Z"/>
+      <path class="fold" d="M532 296 C522 314 506 322 486 324"/>
+      <path class="pawl hind" d="M408 318 C408 305 424 300 446 300 C464 300 474 308 474 318 C474 327 462 331 444 331 C422 331 408 329 408 318Z"/>
+      <path class="toe" d="M422 303 q-4 9 0 19 M435 301 q-4 10 0 22"/>
     </g>
-    <ellipse class="pawc" cx="242" cy="314" rx="40" ry="15"/>
-    <ellipse class="pawl" cx="186" cy="307" rx="44" ry="17"/>
+    <!-- front legs, stretched out in front: forearm with an elbow, then the paw.
+         The far leg sits a little higher and reaches further forward, and is a little darker. -->
+    <g class="leg">
+      <path class="c" d="M318 326 C330 314 322 294 300 292 C272 289 220 290 160 294 L160 326Z"/>
+      <path class="far" d="M318 326 C330 314 322 294 300 292 C272 289 220 290 160 294 L160 326Z"/>
+      <path class="pawl" d="M104 306 C104 294 118 288 138 288 C158 288 170 295 170 305 C170 315 158 320 138 320 C118 320 104 318 104 306Z"/>
+      <path class="far" d="M104 306 C104 294 118 288 138 288 C158 288 170 295 170 305 C170 315 158 320 138 320 C118 320 104 318 104 306Z"/>
+      <path class="toe" d="M116 292 q-4 8 0 18 M128 290 q-4 9 0 20"/>
+    </g>
+    <g class="leg">
+      <path class="c" d="M286 332 C302 322 298 302 274 298 C244 294 204 297 176 301 L176 332Z"/>
+      <path class="fold" d="M268 299 C240 295 208 297 190 300"/>
+      <path class="pawl" d="M134 320 C134 306 151 299 174 299 C196 299 210 306 210 319 C210 330 196 335 173 335 C151 335 134 332 134 320Z"/>
+      <path class="toe" d="M148 303 q-4 10 0 22 M162 300 q-4 12 0 26"/>
+    </g>
     <g id="head" transform="translate(165 205)"><g id="headIn">
-      <g id="earL"><path class="ear" d="M-58 -30 L-60 -108 L-8 -66Z"/><path class="pink" d="M-50 -44 L-52 -92 L-22 -66Z"/></g>
-      <g id="earR"><path class="ear" d="M8 -66 L60 -108 L58 -30Z"/><path class="pink" d="M22 -66 L52 -92 L50 -44Z"/></g>
-      <circle class="c" r="72"/>
+      <g id="earL"><path class="ear" d="M-68 -20 C-72 -56 -68 -86 -58 -106 C-40 -96 -22 -80 -10 -58Z"/><path class="pink" d="M-58 -36 C-60 -60 -58 -80 -52 -92 C-40 -84 -30 -74 -22 -60Z"/></g>
+      <g id="earR"><path class="ear" d="M68 -20 C72 -56 68 -86 58 -106 C40 -96 22 -80 10 -58Z"/><path class="pink" d="M58 -36 C60 -60 58 -80 52 -92 C40 -84 30 -74 22 -60Z"/></g>
+      <use href="#headShape" class="c"/>
       <g class="calico-only" clip-path="url(#headclip)">
         <path fill="var(--p1)" d="M-74 -58 q30 -22 56 0 q6 30 -14 46 q-36 10 -46 -10Z"/>
         <path fill="var(--p2)" d="M20 -76 q36 0 56 30 q-4 26 -30 20 q-32 -14 -26 -50Z"/>
       </g>
-      <path class="bicolor-only" clip-path="url(#headclip)" fill="var(--cl)" d="M-74 24 Q-62 2 -34 8 Q-20 -6 -17 -36 Q-12 -66 -2 -74 Q4 -44 9 -14 Q28 2 58 10 Q74 22 74 40 L74 80 L-74 80Z"/>
-      <ellipse class="cl" cy="28" rx="35" ry="23"/>
-      <ellipse class="siamese-only" cy="16" rx="48" ry="44" fill="url(#mask)"/>
-      <g class="stripes"><path d="M-14 -68 q5 16 0 30"/><path d="M0 -71 v32"/><path d="M14 -68 q-5 16 0 30"/></g>
+      <path class="bicolor-only" clip-path="url(#headclip)" fill="var(--cl)" d="M-90 24 Q-62 2 -34 8 Q-20 -6 -17 -36 Q-12 -66 -2 -74 Q4 -44 9 -14 Q28 2 58 10 Q90 22 90 40 L90 80 L-90 80Z"/>
+      <!-- muzzle: two whisker pads and a chin -->
+      <g class="muzzle"><ellipse class="cl" cx="-12" cy="30" rx="17" ry="13"/><ellipse class="cl" cx="12" cy="30" rx="17" ry="13"/><ellipse class="cl" cy="42" rx="11" ry="7"/></g>
+      <ellipse class="siamese-only" cy="16" rx="50" ry="44" fill="url(#mask)" clip-path="url(#headclip)"/>
+      <g class="stripes"><path d="M-14 -60 q5 14 0 26"/><path d="M0 -62 v28"/><path d="M14 -60 q-5 14 0 26"/></g>
       <g id="openEyes">
-        <g transform="translate(-28 -6)"><ellipse id="eL" class="eyeW" rx="15" ry="12"/><ellipse id="pL" class="pupil" rx="4" ry="10"/></g>
-        <g transform="translate(28 -6)"><ellipse id="eR" class="eyeW" rx="15" ry="12"/><ellipse id="pR" class="pupil" rx="4" ry="10"/></g>
+        <g transform="translate(-28 -6)"><ellipse id="eL" class="eyeW" rx="15" ry="12"/><ellipse id="pL" class="pupil" rx="4" ry="10"/><circle class="glint" cx="-5" cy="-4" r="2.6"/></g>
+        <g transform="translate(28 -6)"><ellipse id="eR" class="eyeW" rx="15" ry="12"/><ellipse id="pR" class="pupil" rx="4" ry="10"/><circle class="glint" cx="-5" cy="-4" r="2.6"/></g>
       </g>
       <path id="shutEyes" class="line" d="M-42 -6 q14 9 28 0 M14 -6 q14 9 28 0" style="display:none"/>
-      <path class="pink" d="M-7 14 L7 14 L0 22Z"/>
-      <path id="mouth" class="line" d="M-13 30 Q-6 38 0 27 Q6 38 13 30"/>
+      <path class="nose" d="M-8 15 Q0 11 8 15 Q7 21 0 24 Q-7 21 -8 15Z"/>
+      <path id="mouth" class="line" d="M0 24 v4 M-12 30 Q-6 37 0 28 Q6 37 12 30"/>
       <g id="openMouth" style="display:none"><ellipse class="mouthIn" cy="37" rx="16" ry="13"/><path fill="#fff" d="M-11 26 l3 11 l3 -11Z M5 26 l3 11 l3 -11Z"/></g>
-      <path class="wh" d="M-32 27 L-82 18 M-32 34 L-84 36 M32 27 L82 18 M32 34 L84 36"/>
+      <path class="wh" d="M-30 27 L-84 16 M-30 33 L-86 34 M-28 38 L-78 48 M30 27 L84 16 M30 33 L86 34 M28 38 L78 48"/>
     </g></g>
   </g>
   <g id="fx"></g>

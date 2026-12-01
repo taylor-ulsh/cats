@@ -167,7 +167,16 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .pline { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
 .yarn { fill: var(--red); stroke: var(--ink); stroke-width: 3; } .yl { fill: none; stroke: #c4605f; stroke-width: 2.5; }
 #stage .c { fill: var(--c); } #stage .cl { fill: var(--cl); } .pink { fill: #f49aa6; } .shadow { fill: #000; opacity: .3; }
-.tailp { fill: none; stroke: var(--tail, var(--c)); stroke-width: 26; stroke-linecap: round; }
+.tailf { fill: var(--tail, var(--c)); }
+/* Shape details: soft shading, the back-leg line, toes, eye glints and the nose */
+.shade { fill: url(#shadeGrad); }
+.fold { fill: none; stroke: #000; stroke-opacity: .2; stroke-width: 3; stroke-linecap: round; }
+.far { fill: #000; opacity: .12; }
+/* A faint outline so the legs stand out from the body */
+.leg path:not(.toe):not(.fold):not(.far), .hind { stroke: #000; stroke-opacity: .16; stroke-width: 2; }
+.toe { fill: none; stroke: #000; stroke-opacity: .28; stroke-width: 2; stroke-linecap: round; }
+.glint { fill: #fff; opacity: .85; }
+.nose { fill: #f49aa6; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 #stage .ear { fill: var(--ear, var(--c)); } #stage .pawc { fill: var(--paw, var(--c)); } #stage .pawl { fill: var(--paw, var(--cl)); }
 .calico-only, .siamese-only, .bicolor-only { display: none; }
 #stage.calico .calico-only, #stage.siamese .siamese-only, #stage.bicolor .bicolor-only { display: inline; }

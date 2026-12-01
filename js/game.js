@@ -24,6 +24,7 @@ const TXT={
   randomBite:n=>'Out of nowhere! '+n+' bit you for no reason at all.',bite:n=>'Ow! '+n+' got you.',
   dodge:'Snap! You pulled away just in time.',forgiven:n=>n+' has forgiven you. Probably.',
   awake:n=>n+' is awake. Go ahead, pet it.',
+  nap:n=>n+' got bored and fell asleep.',
   chomp:'CHOMP',snap:'snap!',soundOn:'Sound on',soundOff:'Sound off',
   mood:{calm:'Relaxed',annoyed:'Tail twitching',warning:'Ears back, tail lashing',windup:'!!!',strike:'!!!',sulk:'Sulking',purring:'Purring',waiting:'Waiting to be petted',asleep:'Asleep'},
   title:'Pet at Your Own Risk',scene:'A cat lying on a rug, waiting to be petted'},
@@ -37,6 +38,7 @@ const TXT={
   randomBite:n=>'Helt ud af det blå! '+n+' bed dig uden grund.',bite:n=>'Av! '+n+' fik fat i dig.',
   dodge:'Hap! Du trak hånden til dig i sidste sekund.',forgiven:n=>n+' har tilgivet dig. Nok.',
   awake:n=>n+' er vågen. Klap bare løs.',
+  nap:n=>n+' kedede sig og faldt i søvn.',
   chomp:'HAPS',snap:'hap!',soundOn:'Lyd til',soundOff:'Lyd fra',
   mood:{calm:'Afslappet',annoyed:'Halen dirrer',warning:'Ørerne tilbage, halen pisker',windup:'!!!',strike:'!!!',sulk:'Surmuler',purring:'Spinder',waiting:'Venter på at blive klappet',asleep:'Sover'},
   title:'Klap på eget ansvar',scene:'En kat, der ligger på et tæppe og venter på at blive klappet'}};
@@ -389,7 +391,29 @@ function render(dt,petting){
 
 $('newCat').addEventListener('click',()=>{audio();newCat()});
 $('snd').addEventListener('click',()=>{setSound(!soundOn);if(soundOn)audio()});
-$('wake').addEventListener('click',()=>{audio();awake=true;box.classList.add('awake');$('wake').hidden=true;S.lastWarn=S.t;say('awake',cat.name);setTimeout(()=>meow(1.05),60)});
+/* Let go of the sound completely: close the audio and stop the silent <audio> loop.
+   A tab left open in the background otherwise keeps holding the phone's audio, and the next
+   time the game is opened the sound can fail until it's switched off and on. audio() builds
+   everything fresh on the next tap. */
+function releaseAudio(){
+  if(silentEl){silentEl.pause();URL.revokeObjectURL(silentEl.src);silentEl.removeAttribute('src');silentEl.load();silentEl=null}
+  if(AC){AC.close().catch(()=>{});AC=null;master=null;noiseBuf=null;purrOut=null;purrTarget=0}
+}
+/* The cat falls asleep when the tab is hidden or nobody has touched the game for a while.
+   Waking it again is a tap, which also starts the sound fresh. */
+const NAP_AFTER=3*60*1000; // 3 minutes
+let lastActive=performance.now();
+function nap(){
+  if(awake){awake=false;box.classList.remove('awake');$('wake').hidden=false;say('nap',cat.name)}
+  if(S.state==='windup'||S.state==='strike'){S.state='calm';S.timer=0} // a bite that was coming is called off
+  P.in=false;P.rest=false;$('hand').style.display='none';
+  releaseAudio();
+}
+for(const ev of ['pointerdown','pointermove','keydown']) document.addEventListener(ev,()=>{lastActive=performance.now()},{passive:true});
+setInterval(()=>{if(awake&&performance.now()-lastActive>NAP_AFTER)nap()},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)nap()});
+addEventListener('pagehide',nap);
+$('wake').addEventListener('click',()=>{lastActive=performance.now();audio();awake=true;box.classList.add('awake');$('wake').hidden=true;S.lastWarn=S.t;say('awake',cat.name);setTimeout(()=>meow(1.05),60)});
 setSound(soundOn);
 for(const ev of ['pointerdown','touchend','click','keydown']) document.addEventListener(ev,audio,{passive:true});
 /* Day or night room, from the visitor's own clock (day = 7:00-19:00).
