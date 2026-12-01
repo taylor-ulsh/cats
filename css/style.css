@@ -116,11 +116,14 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
 
 /* ---------- The game ---------- */
-.game { flex: 1; padding-block: 48px 72px; }
-/* The title is a small green label, like the site's SQL labels, so the game fits on a phone screen. */
-.game-title { margin: 0; font: 400 15px/1.4 var(--mono); color: var(--accent); }
-.lede { margin: 0; color: var(--muted); max-width: 64ch; font-size: 15px; }
-.lede + .lede { margin-top: 10px; }
+.game { flex: 1; padding-block: 32px 72px; }
+/* On computers the game column shrinks to the window's height, so the picture and the whole status bar fit
+   on a laptop screen without scrolling (the picture is 600 x 380; about 410px is needed for the header and status bar).
+   It never gets narrower than 480px, and phones always use the full width. */
+.game .wrap {
+  width: min(100%, 1080px, max(480px, calc((100vh - 410px) * 1.58 + 48px)));
+  width: min(100%, 1080px, max(480px, calc((100svh - 410px) * 1.58 + 48px)));
+}
 
 /* Scene colours: a night-time room in the site's blue-greys. Outlines use --ink. */
 .stagebox {
@@ -128,7 +131,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   --wall: #151c28; --wall2: #1b2433;
   --rug: #23314a; --rug2: rgba(126, 231, 135, .45);
   --skin: #f2c6a0;
-  position: relative; margin-top: 14px;
+  position: relative;
   border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
 }
@@ -181,7 +184,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* Status bar under the game: mood and cat on the left, buttons on the right, then the meter, the score and the temperament */
 .status {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text controls" "meter meter" "stats stats" "temper temper";
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text controls" "meter meter" "stats stats" "temper temper" "tip tip";
   gap: 12px 18px; align-items: start; margin-top: 14px; padding: 16px 20px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
 }
@@ -198,14 +201,14 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .stats dt { font: 400 13px var(--mono); color: var(--muted); }
 .stats dd { margin: 0; font: 500 22px/1.2 var(--mono); white-space: nowrap; }
 .temper { grid-area: temper; margin: 0; font-size: 14px; color: var(--muted); }
-
-/* How to play, under the status bar */
-.howto { margin-top: 22px; }
+/* The short how-to-play line, last in the status bar */
+.tip { grid-area: tip; margin: -6px 0 0; font-size: 14px; color: var(--muted); }
+.tip strong { color: var(--text); font-weight: 600; }
 
 /* Tablets and phones */
 @media (max-width: 760px) {
   /* The buttons move under the score, so the status and the score sit right under the game. */
-  .status { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "meter" "stats" "controls" "temper"; padding: 14px 16px; }
+  .status { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "meter" "stats" "controls" "temper" "tip"; padding: 14px 16px; }
   .controls .btn { flex: 1; }
 }
 @media (max-width: 640px) {
@@ -230,8 +233,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
   html:not(.js) .header-inner { flex-wrap: wrap; padding-block: 6px; }
   html:not(.js) .site-nav { display: flex; position: static; order: 3; flex-direction: row; justify-content: space-between; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; }
   html:not(.js) .site-nav a + a { border: 0; }
-  .game { padding-block: 16px 40px; }
-  .stagebox { margin-top: 10px; border-radius: 10px; }
+  .game { padding-block: 10px 40px; }
+  .status { gap: 10px 18px; }
+  .stagebox { border-radius: 10px; }
   .status { margin-top: 10px; }
   .mood { font-size: 18px; }
   .msg { font-size: 15px; }

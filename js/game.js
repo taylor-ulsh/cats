@@ -17,7 +17,7 @@ const TXT={
  en:{coat:['ginger tabby','grey tabby','tuxedo','black cat','cream cat','brown tabby','calico','Siamese','grey and white cat'],
   meet:(n,c)=>'Meet '+n+', a '+c+'.',
   unknown:'Temperament: unknown. Every cat is different.',
-  temper:(n,p,belly,rand)=>'Temperament: '+n+' puts up with about '+p+' s of petting. '+(belly?'The belly is a trap.':'The belly is off limits.')+(rand?' Prone to random bites.':''),
+  temper:(n,p,belly,rand)=>'Temperament: '+n+' puts up with about '+p+' seconds of petting. '+(belly?'The belly is a trap.':'The belly is off limits.')+(rand?' Prone to random bites.':''),
   fur:n=>'Against the fur? '+n+' did not like that.',
   bellyBold:'Belly rubs… bold move.',bellyOk:'Belly rubs… it seems to be allowing it?',bellyNo:'Not a belly cat.',
   tail:'Hands off the tail.',

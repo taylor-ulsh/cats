@@ -50,8 +50,8 @@
 
   <main class="game" id="main">
     <div class="wrap">
-      <!-- The title is kept small (like the site's green labels), so the game and the score fit on a phone screen. -->
-      <h1 class="game-title">// <span lang="da">klap på eget ansvar</span><span lang="en">pet at your own risk</span></h1>
+      <!-- No visible title, so the game starts right under the header. Screen readers still get the heading. -->
+      <h1 class="visually-hidden"><span lang="da">Klap på eget ansvar</span><span lang="en">Pet at your own risk</span></h1>
 
       <div class="stagebox" id="box">
 <svg id="stage" viewBox="0 0 600 380" role="img" aria-label="A cat lying on a rug, waiting to be petted">
@@ -237,12 +237,7 @@
           <div><dt><span lang="da">Rekord</span><span lang="en">Best</span></dt><dd id="sBest">0:00</dd></div>
         </dl>
         <p class="temper" id="temper"></p>
-      </section>
-
-      <!-- How to play: below the game, so it doesn't push the game down on phones. -->
-      <section class="howto">
-        <p class="lede"><span lang="da">Klap katten med musen eller fingeren. Fra hovedet mod halen er skønt. Mod hårene, på halen eller på maven er et sats, og for meget af det gode ender med tænder. Træk hånden til dig, når du ser tegnene.</span><span lang="en">Stroke the cat with your mouse or finger. Head to tail is nice. Against the fur, the tail or the belly is a gamble, and too much of a good thing ends in teeth. Pull away when you see the signs.</span></p>
-        <p class="lede"><span lang="da">Tegn at holde øje med: en dirrende hale, ører der vender bagud og store øjne. En rigtig gnaven kat advarer dig måske slet ikke.</span><span lang="en">Signs to watch: a twitching tail, ears turning back, wide eyes. A really grumpy cat might not warn you at all.</span></p>
+        <p class="tip"><span lang="da"><strong>Klap på eget ansvar!</strong> Klap fra hovedet mod halen. Træk hånden til dig, når halen dirrer eller ørerne går bagud.</span><span lang="en"><strong>Pet at your own risk!</strong> Pet head to tail. Pull away when the tail twitches or the ears go back.</span></p>
       </section>
     </div>
   </main>
