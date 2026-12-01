@@ -1,20 +1,34 @@
 {
 const $=id=>document.getElementById(id);
 const svg=$('stage'),box=$('box');
+/* every coat belongs to one name, and that name always gets it.
+   Tsuki, Bella, Bella Rosa, Hobbes, Sugar, Boots, Waffle and Toby are real cats, drawn from photos. */
 const coats=[
- {c:'#e8873a',cd:'#b85d1e',cl:'#f8d7b0',eye:'#b9e05a',wk:'#fff',st:1},
- {c:'#9c9ca3',cd:'#5e5e67',cl:'#e1e1e4',eye:'#f2c230',wk:'#fff',st:1},
- {c:'#2b2b31',cd:'#2b2b31',cl:'#f4f4f4',eye:'#9fdc5c',wk:'#fff',st:0,dk:1},
- {c:'#24242a',cd:'#24242a',cl:'#3a3a42',eye:'#f5c518',wk:'#cfcfd6',st:0,dk:1},
- {c:'#f0d9b0',cd:'#d3b27c',cl:'#fff6e6',eye:'#5fb3e8',wk:'#8a7a60',st:1},
- {c:'#8a6440',cd:'#4d3620',cl:'#e6cfae',eye:'#c8e04a',wk:'#fff',st:1},
- {c:'#f6f1e7',cd:'#f6f1e7',cl:'#fffdf8',eye:'#e8a33a',wk:'#9a948a',st:0,pat:'calico',p1:'#e08a3c',p2:'#2b2b31',ear:'#e08a3c',tail:'#2b2b31'},
- {c:'#efe3cf',cd:'#efe3cf',cl:'#fbf5ea',eye:'#5aa9e6',wk:'#fff',st:0,pat:'siamese',pt:'#4a3426',ear:'#4a3426',tail:'#4a3426',paw:'#4a3426'},
- /* coats with "only" belong to one named cat (a real cat): only that name gets it, and it always does */
- {c:'#7f8792',cd:'#7f8792',cl:'#f7f5f0',eye:'#c6d98a',wk:'#c3c7cc',st:0,pat:'bicolor',paw:'#f7f5f0',only:'Tsuki'}];
+ {name:'Biscuit',c:'#e8873a',cd:'#b85d1e',cl:'#f8d7b0',eye:'#b9e05a',wk:'#fff',st:1},
+ {name:'Gizmo',c:'#9c9ca3',cd:'#5e5e67',cl:'#e1e1e4',eye:'#f2c230',wk:'#fff',st:1},
+ {name:'Sir Fluff',c:'#2b2b31',cd:'#2b2b31',cl:'#f4f4f4',eye:'#9fdc5c',wk:'#fff',st:0,dk:1},
+ {name:'Mochi',c:'#f0d9b0',cd:'#d3b27c',cl:'#fff6e6',eye:'#5fb3e8',wk:'#8a7a60',st:1},
+ {name:'Muffin',c:'#8a6440',cd:'#4d3620',cl:'#e6cfae',eye:'#c8e04a',wk:'#fff',st:1},
+ {name:'Pickles',c:'#f6f1e7',cd:'#f6f1e7',cl:'#fffdf8',eye:'#e8a33a',wk:'#9a948a',st:0,pat:'calico',p1:'#e08a3c',p2:'#2b2b31',ear:'#e08a3c',tail:'#2b2b31'},
+ {name:'Tofu',c:'#efe3cf',cd:'#efe3cf',cl:'#fbf5ea',eye:'#5aa9e6',wk:'#fff',st:0,pat:'siamese',pt:'#4a3426',ear:'#4a3426',tail:'#4a3426',paw:'#4a3426'},
+ {name:'Tsuki',c:'#7f8792',cd:'#7f8792',cl:'#f7f5f0',eye:'#c6d98a',wk:'#c3c7cc',st:0,pat:'bicolor',paw:'#f7f5f0'},
+ /* Bella: a calico (mostly tortie, white underneath). Her face is orange with black down the forehead
+    and around one eye, and one dark ear. Bella Rosa (next) is the only all-black cat. */
+ {name:'Bella',c:'#7b583b',cd:'#7b583b',cl:'#f7f3ec',eye:'#c9c463',wk:'#fff',st:0,pat:'tortie',p1:'#dc9a52',p2:'#2a2420',ear:'#dc9a52',earL:'#3a2e26',tail:'#6e5c4c',paw:'#f7f3ec'},
+ {name:'Bella Rosa',c:'#1f1f24',cd:'#1f1f24',cl:'#34343b',eye:'#e2c35a',wk:'#cfcfd6',st:0,dk:1},
+ /* Hobbes: fluffy lynx point, pale body, dark striped mask, dark tail, blue eyes (st:'head' = stripes on the face only) */
+ {name:'Hobbes',c:'#b6a58c',cd:'#4a3c34',cl:'#f6f0e6',eye:'#8fbfe0',wk:'#fff',st:'head',pat:'siamese',pt:'#76665a',ear:'#5e4f45',tail:'#4e4038',paw:'#f6f0e6'},
+ /* Sugar: pale ginger, close to cream, with faint stripes; white muzzle and chin, with a narrow blaze up to between the eyes */
+ {name:'Sugar',c:'#f2cf9f',cd:'#e2b27c',cl:'#fbf4ea',eye:'#b4c29a',wk:'#fff',st:1,pat:'whiteface'},
+ /* Boots: black with a white bib on the chest and a white belly (the muzzle and paws stay black) */
+ {name:'Boots',c:'#1f1f24',cd:'#1f1f24',cl:'#34343b',eye:'#cdc66a',wk:'#cfcfd6',st:0,dk:1,pat:'locket',p1:'#f4f4f4',belly:'#f4f4f4'},
+ /* Waffle: fluffy, mostly white, with black ears and cap, black patches on the back and a black tail */
+ {name:'Waffle',c:'#f6f4ef',cd:'#f6f4ef',cl:'#fffdf8',eye:'#b5cf7a',wk:'#9a948a',st:0,pat:'calico',p1:'#26262c',p2:'#26262c',ear:'#26262c',tail:'#26262c',paw:'#fffdf8'},
+ /* Toby: ginger and white, same pattern as Tsuki, with white front legs */
+ {name:'Toby',c:'#e2a66c',cd:'#e2a66c',cl:'#fbf6ee',eye:'#c9b263',wk:'#fff',st:0,pat:'bicolor',paw:'#fbf6ee',leg:'#fbf6ee'}];
 /* ---------- text in English and Danish; follows the site's DA | EN toggle ---------- */
 const TXT={
- en:{coat:['ginger tabby','grey tabby','tuxedo','black cat','cream cat','brown tabby','calico','Siamese','grey and white cat'],
+ en:{coat:['ginger tabby','grey tabby','tuxedo','cream cat','brown tabby','calico','Siamese','grey and white cat','calico','black cat','fluffy lynx point','light ginger tabby','black cat with a white bib and belly','white cat with black patches','ginger and white cat'],
   meet:(n,c)=>'Meet '+n+', a '+c+'.',
   unknown:'Temperament: unknown. Every cat is different.',
   temper:(n,p,belly,rand)=>'Temperament: '+n+' puts up with about '+p+' seconds of petting. '+(belly?'The belly is a trap.':'The belly is off limits.')+(rand?' Prone to random bites.':''),
@@ -28,7 +42,7 @@ const TXT={
   chomp:'CHOMP',snap:'snap!',soundOn:'Sound on',soundOff:'Sound off',
   mood:{calm:'Relaxed',annoyed:'Tail twitching',warning:'Ears back, tail lashing',windup:'!!!',strike:'!!!',sulk:'Sulking',purring:'Purring',waiting:'Waiting to be petted',asleep:'Asleep'},
   title:'Pet at Your Own Risk',scene:'A cat lying on a rug, waiting to be petted'},
- da:{coat:['rødstribet kat','gråstribet kat','sort-hvid kat','sort kat','cremefarvet kat','brunstribet kat','trefarvet kat','siameser','grå og hvid kat'],
+ da:{coat:['rødstribet kat','gråstribet kat','sort-hvid kat','cremefarvet kat','brunstribet kat','trefarvet kat','siameser','grå og hvid kat','trefarvet kat','sort kat','langhåret lynx point','lys rødstribet kat','sort kat med hvidt bryst og hvid mave','hvid kat med sorte pletter','rød og hvid kat'],
   meet:(n,c)=>'Mød '+n+', en '+c+'.',
   unknown:'Temperament: ukendt. Alle katte er forskellige.',
   temper:(n,p,belly,rand)=>'Temperament: '+n+' finder sig i cirka '+p+' sekunders klap. '+(belly?'Maven er en fælde.':'Maven er forbudt område.')+(rand?' Bider gerne helt uden grund.':''),
@@ -56,7 +70,7 @@ function applyLang(){
   if(cat){showWho();showTemper();showMsg()}
 }
 new MutationObserver(applyLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const names=['Biscuit','Mochi','Pickles','Sir Fluff','Noodle','Pepper','Waffle','Gizmo','Olive','Tofu','Muffin','Ziggy','Bella','Hobbes','Toby','Boots','Tsuki'];
+const names=[...new Set(coats.map(c=>c.name))];
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
 let best=0; try{best=+localStorage.getItem('pyor-best')||0}catch(e){}
 const stats={bites:0,dodges:0};
@@ -216,14 +230,14 @@ let awake=false;
 function newCat(){
   if(cat) saveBest();
   let name=pick(names); while(cat&&name===cat.name) name=pick(names);
-  const coat=coats.find(c=>c.only===name)||pick(coats.filter(c=>!c.only));
+  const coat=pick(coats.filter(c=>c.name===name));
   cat={name,coat,patience:rnd(5,17),touchy:rnd(.7,1.5),rand:rnd(.008,.045),belly:Math.random()<.7,revealed:false};
   const g=svg.style; // coat colours for the cat and its portrait
   g.setProperty('--c',coat.c);g.setProperty('--cd',coat.cd);g.setProperty('--cl',coat.cl);g.setProperty('--eye',coat.eye);g.setProperty('--wk',coat.wk);
-  for(const k of ['p1','p2','pt','ear','tail','paw']) coat[k]?g.setProperty('--'+k,coat[k]):g.removeProperty('--'+k);
-  for(const p of ['calico','siamese','bicolor']) svg.classList.toggle(p,coat.pat===p);
+  for(const k of ['p1','p2','pt','ear','tail','paw','leg','belly','earL']) coat[k]?g.setProperty('--'+k,coat[k]):g.removeProperty('--'+k);
+  for(const p of ['calico','siamese','bicolor','whiteface','locket','tortie']) svg.classList.toggle(p,coat.pat===p);
   $('cat').classList.toggle('dark',!!coat.dk);
-  document.querySelectorAll('.stripes').forEach(s=>s.style.display=coat.st?'':'none');
+  document.querySelectorAll('.stripes').forEach(s=>s.style.display=coat.st&&(coat.st!=='head'||s.closest('#head'))?'':'none');
   S={t:0,happy:15,irr:0,state:'calm',timer:0,petTime:0,lastPet:-9,streak:0,bellyT:0,tp:0,lunge:{x:0,y:0},look:{x:0,y:0},random:false,lastWarn:-9};
   showWho();showTemper();
   say(null);

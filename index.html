@@ -108,6 +108,7 @@
   <g id="portrait" transform="translate(452 40) scale(.68)">
     <defs>
       <clipPath id="pclip"><rect x="8" y="8" width="134" height="96"/></clipPath>
+      <clipPath id="pfaceclip"><circle cx="75" cy="56" r="23"/></clipPath>
       <radialGradient id="oilbg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#5b4838"/><stop offset="1" stop-color="#241b20"/></radialGradient>
       <radialGradient id="varnish" cx=".5" cy=".45" r=".7"><stop offset=".55" stop-color="#140a02" stop-opacity="0"/><stop offset="1" stop-color="#140a02" stop-opacity=".6"/></radialGradient>
       <filter id="brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -130,7 +131,9 @@
         <circle class="c" cx="75" cy="56" r="23"/>
         <path class="calico-only" fill="var(--p1)" d="M55 46 q8 -15 21 -13 q2 13 -6 19 q-11 4 -15 -6Z"/>
         <path class="calico-only" fill="var(--p2)" d="M84 36 q10 2 13 12 q-4 6 -10 3 q-5 -6 -3 -15Z"/>
+        <g class="tortie-only" clip-path="url(#pfaceclip)"><circle fill="var(--p1)" cx="75" cy="56" r="23"/><path fill="var(--p2)" d="M61.2 38.4 Q72 34.2 84 38.4 Q81.6 43.8 78 48 Q76.2 52.8 75.6 59.4 Q73.2 61.2 70.2 60.6 Q65.4 61.2 62.4 58.8 Q61.8 57 63 55.8 L70.2 55.8 Q70.8 51.6 68.4 48 Q64.8 43.8 61.2 38.4Z"/></g>
         <path class="bicolor-only" fill="var(--cl)" d="M53 64 Q58 55 66 57 Q69 48 71 40 Q73 34 75.5 33 Q76 45 79 52 Q87 55 97 60 Q97 72 88 77 Q75 82 62 77 Q53 72 53 64Z"/>
+        <path class="whiteface-only" fill="var(--cl)" clip-path="url(#pfaceclip)" d="M57.6 82 Q56.4 67.2 61.8 63 Q66.6 60.6 69.9 58.5 Q72.6 54.6 73.8 49.8 Q75 48 76.2 49.8 Q77.4 54.6 80.1 58.5 Q83.4 60.6 88.2 63 Q93.6 67.2 92.4 82Z"/>
         <ellipse class="cl" cx="75" cy="66" rx="11" ry="7.5"/>
         <ellipse class="siamese-only" cx="75" cy="61" rx="15" ry="14" fill="url(#mask)"/>
         <ellipse class="peye" cx="66" cy="55" rx="5.5" ry="4.5"/><ellipse class="peye" cx="84" cy="55" rx="5.5" ry="4.5"/>
@@ -165,7 +168,7 @@
     <g id="tail"><path class="tailf" d="M498 306 C556 318 598 284 592 234 C589 206 570 190 552 196 C538 201 540 218 553 221 C560 222 565 217 567 212 C574 238 568 272 534 288 C520 294 506 294 496 292Z"/></g>
     <g id="body">
       <use href="#bodyShape" class="c"/>
-      <g class="calico-only" clip-path="url(#bodyclip)">
+      <g class="calico-only tortie-only" clip-path="url(#bodyclip)">
         <path fill="var(--p1)" d="M228 192 q42 -32 92 -10 q20 32 -10 56 q-52 16 -82 -10Z"/>
         <path fill="var(--p2)" d="M352 198 q40 -26 72 0 q10 32 -26 42 q-42 4 -46 -42Z"/>
         <path fill="var(--p1)" d="M432 214 q46 -20 76 22 q4 40 -40 44 q-46 -10 -36 -66Z"/>
@@ -176,7 +179,9 @@
       </g>
       <g class="stripes" clip-path="url(#bodyclip)"><path d="M268 174 q14 24 2 52"/><path d="M314 180 q14 26 2 52"/><path d="M360 182 q14 26 2 50"/><path d="M406 178 q14 26 2 52"/><path d="M458 182 q18 22 8 50"/><path d="M500 196 q14 18 10 40"/></g>
       <!-- light belly fur along the bottom -->
-      <path class="cl" clip-path="url(#bodyclip)" d="M190 326 C214 300 300 290 392 296 C430 299 452 308 466 326Z"/>
+      <!-- a small white spot on the chest, under the chin -->
+      <path class="locket-only" fill="var(--p1)" clip-path="url(#bodyclip)" d="M194 266 Q212 254 230 266 Q234 286 214 298 Q196 288 194 266Z"/>
+      <path class="belly" clip-path="url(#bodyclip)" d="M190 326 C214 300 300 290 392 296 C430 299 452 308 466 326Z"/>
       <!-- soft shading underneath and the line of the back leg, for some shape -->
       <rect class="shade" clip-path="url(#bodyclip)" x="140" y="166" width="420" height="164"/>
       <!-- back leg: the thigh line, then the lower leg folded forward along the floor, ending in a foot -->
@@ -209,7 +214,13 @@
         <path fill="var(--p1)" d="M-74 -58 q30 -22 56 0 q6 30 -14 46 q-36 10 -46 -10Z"/>
         <path fill="var(--p2)" d="M20 -76 q36 0 56 30 q-4 26 -30 20 q-32 -14 -26 -50Z"/>
       </g>
+      <!-- tortie face (Bella): orange, with black down the forehead and around one eye -->
+      <g class="tortie-only" clip-path="url(#headclip)">
+        <rect fill="var(--p1)" x="-92" y="-80" width="184" height="150"/>
+        <path fill="var(--p2)" d="M-46 -62 Q-10 -76 30 -62 Q22 -44 10 -30 Q4 -14 2 8 Q-6 14 -16 12 Q-32 14 -42 6 Q-44 0 -40 -4 L-16 -4 Q-14 -18 -22 -30 Q-34 -44 -46 -62Z"/>
+      </g>
       <path class="bicolor-only" clip-path="url(#headclip)" fill="var(--cl)" d="M-90 24 Q-62 2 -34 8 Q-20 -6 -17 -36 Q-12 -66 -2 -74 Q4 -44 9 -14 Q28 2 58 10 Q90 22 90 40 L90 80 L-90 80Z"/>
+      <path class="whiteface-only" clip-path="url(#headclip)" fill="var(--cl)" d="M-58 70 Q-62 34 -44 20 Q-28 12 -17 5 Q-8 -8 -4 -24 Q0 -30 4 -24 Q8 -8 17 5 Q28 12 44 20 Q62 34 58 70Z"/>
       <!-- muzzle: two whisker pads and a chin -->
       <g class="muzzle"><ellipse class="cl" cx="-12" cy="30" rx="17" ry="13"/><ellipse class="cl" cx="12" cy="30" rx="17" ry="13"/><ellipse class="cl" cy="42" rx="11" ry="7"/></g>
       <ellipse class="siamese-only" cy="16" rx="50" ry="44" fill="url(#mask)" clip-path="url(#headclip)"/>
