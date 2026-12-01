@@ -40,6 +40,8 @@ const TXT={
   chomp:'HAPS',snap:'hap!',soundOn:'Lyd til',soundOff:'Lyd fra',
   mood:{calm:'Afslappet',annoyed:'Halen dirrer',warning:'Ørerne tilbage, halen pisker',windup:'!!!',strike:'!!!',sulk:'Surmuler',purring:'Spinder',waiting:'Venter på at blive klappet',asleep:'Sover'},
   title:'Klap på eget ansvar',scene:'En kat, der ligger på et tæppe og venter på at blive klappet'}};
+/* seconds as a stopwatch: 75 -> "1:15" */
+const clock=t=>{t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const tx=()=>TXT[document.documentElement.lang==='da'?'da':'en'];
 let lastMsg=null;
 function say(key,...a){lastMsg=key?[key,a]:null;showMsg()}
@@ -292,8 +294,7 @@ function strike(){
     // shown during the bite and hidden again once it has faded.
     const f=$('flash');clearTimeout(f.hideT);f.hidden=false;f.classList.add('on');
     setTimeout(()=>f.classList.remove('on'),60);f.hideT=setTimeout(()=>{f.hidden=true;},450);
-    spawn(tx().chomp,P.x,P.y-50,'t-bang');chomp();
-    say(S.random?'randomBite':'bite',cat.name);
+    spawn(tx().chomp,P.x,P.y-50,'t-bang');chomp();    say(S.random?'randomBite':'bite',cat.name);
   }else{
     stats.dodges++;spawn(tx().snap,200,130,'t-grr');whoosh();
     say('dodge');
@@ -383,7 +384,7 @@ function render(dt,petting){
   $('mood').textContent=tx().mood[m];
   $('bar').style.width=Math.min(100,S.irr).toFixed(0)+'%';
   $('sBites').textContent=stats.bites;$('sDodges').textContent=stats.dodges;
-  $('sStreak').textContent=Math.floor(S.streak)+' s';$('sBest').textContent=Math.floor(best)+' s';
+  $('sStreak').textContent=clock(S.streak);$('sBest').textContent=clock(best);
 }
 
 $('newCat').addEventListener('click',()=>{audio();newCat()});
@@ -391,7 +392,6 @@ $('snd').addEventListener('click',()=>{setSound(!soundOn);if(soundOn)audio()});
 $('wake').addEventListener('click',()=>{audio();awake=true;box.classList.add('awake');$('wake').hidden=true;S.lastWarn=S.t;say('awake',cat.name);setTimeout(()=>meow(1.05),60)});
 setSound(soundOn);
 for(const ev of ['pointerdown','touchend','click','keydown']) document.addEventListener(ev,audio,{passive:true});
-$('showMeter').addEventListener('change',e=>{$('meter').hidden=!e.target.checked});
 /* Day or night room, from the visitor's own clock (day = 7:00-19:00).
    For testing, add ?time=day or ?time=night to the address. */
 function updateDayNight(){

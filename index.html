@@ -50,9 +50,8 @@
 
   <main class="game" id="main">
     <div class="wrap">
-      <p class="section-label">SELECT * FROM cats;</p>
-      <h1><span lang="da">Klap på eget ansvar</span><span lang="en">Pet at your own risk</span></h1>
-      <p class="lede"><span lang="da">Klap katten med musen eller fingeren. Fra hovedet mod halen er skønt. Mod hårene, på halen eller på maven er et sats, og for meget af det gode ender med tænder. Træk hånden til dig, når du ser tegnene.</span><span lang="en">Stroke the cat with your mouse or finger. Head to tail is nice. Against the fur, the tail or the belly is a gamble, and too much of a good thing ends in teeth. Pull away when you see the signs.</span></p>
+      <!-- The title is kept small (like the site's green labels), so the game and the score fit on a phone screen. -->
+      <h1 class="game-title">// <span lang="da">klap på eget ansvar</span><span lang="en">pet at your own risk</span></h1>
 
       <div class="stagebox" id="box">
 <svg id="stage" viewBox="0 0 600 380" role="img" aria-label="A cat lying on a rug, waiting to be petted">
@@ -216,28 +215,34 @@
         <button id="wake" class="btn btn-primary wake" type="button"><span lang="da">Tryk for at vække katten</span><span lang="en">Tap to wake the cat</span></button>
       </div>
 
-      <section class="panel">
-        <div class="card" aria-live="polite">
-          <p class="who" id="who"></p>
+      <!-- One status bar right under the game: the cat, its mood, the grumpiness meter and the score. -->
+      <section class="status" aria-label="Status">
+        <div class="status-text" aria-live="polite">
           <p class="mood" id="mood"></p>
-          <p id="msg"></p>
-          <div class="meter" id="meter" hidden><i id="bar"></i></div>
-          <div class="controls">
-            <button id="newCat" class="btn btn-primary" type="button"><span lang="da">Ny kat</span><span lang="en">New cat</span></button>
-            <button id="snd" class="btn" type="button" aria-pressed="true"></button>
-            <label><input type="checkbox" id="showMeter"> <span lang="da">Vis surhedsmåler</span><span lang="en">Show grumpiness meter</span></label>
-          </div>
-          <p class="small" id="temper"></p>
+          <p class="who" id="who"></p>
+          <p class="msg" id="msg"></p>
         </div>
-        <div class="card">
-          <dl class="stats">
-            <div><dt><span lang="da">Bid fået</span><span lang="en">Bites taken</span></dt><dd id="sBites">0</dd></div>
-            <div><dt><span lang="da">Bid undveget</span><span lang="en">Bites dodged</span></dt><dd id="sDodges">0</dd></div>
-            <div><dt><span lang="da">Klap i træk</span><span lang="en">Petting streak</span></dt><dd id="sStreak">0 s</dd></div>
-            <div><dt><span lang="da">Rekord</span><span lang="en">Best streak</span></dt><dd id="sBest">0 s</dd></div>
-          </dl>
-          <p class="small"><span lang="da">Tegn at holde øje med: en dirrende hale, ører der vender bagud og store øjne. En rigtig gnaven kat advarer dig måske slet ikke.</span><span lang="en">Signs to watch: a twitching tail, ears turning back, wide eyes. A really grumpy cat might not warn you at all.</span></p>
+        <div class="controls">
+          <button id="newCat" class="btn btn-primary" type="button"><span lang="da">Ny kat</span><span lang="en">New cat</span></button>
+          <button id="snd" class="btn" type="button" aria-pressed="true"></button>
         </div>
+        <div class="meter-row">
+          <span class="meter-label" id="meterLabel"><span lang="da">surhed</span><span lang="en">grumpiness</span></span>
+          <div class="meter" id="meter" role="img" aria-labelledby="meterLabel"><i id="bar"></i></div>
+        </div>
+        <dl class="stats">
+          <div><dt><span lang="da">Bidt</span><span lang="en">Bitten</span></dt><dd id="sBites">0</dd></div>
+          <div><dt><span lang="da">Undveget</span><span lang="en">Dodged</span></dt><dd id="sDodges">0</dd></div>
+          <div><dt><span lang="da">I træk</span><span lang="en">Streak</span></dt><dd id="sStreak">0:00</dd></div>
+          <div><dt><span lang="da">Rekord</span><span lang="en">Best</span></dt><dd id="sBest">0:00</dd></div>
+        </dl>
+        <p class="temper" id="temper"></p>
+      </section>
+
+      <!-- How to play: below the game, so it doesn't push the game down on phones. -->
+      <section class="howto">
+        <p class="lede"><span lang="da">Klap katten med musen eller fingeren. Fra hovedet mod halen er skønt. Mod hårene, på halen eller på maven er et sats, og for meget af det gode ender med tænder. Træk hånden til dig, når du ser tegnene.</span><span lang="en">Stroke the cat with your mouse or finger. Head to tail is nice. Against the fur, the tail or the belly is a gamble, and too much of a good thing ends in teeth. Pull away when you see the signs.</span></p>
+        <p class="lede"><span lang="da">Tegn at holde øje med: en dirrende hale, ører der vender bagud og store øjne. En rigtig gnaven kat advarer dig måske slet ikke.</span><span lang="en">Signs to watch: a twitching tail, ears turning back, wide eyes. A really grumpy cat might not warn you at all.</span></p>
       </section>
     </div>
   </main>
