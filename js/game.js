@@ -321,7 +321,7 @@ function strike(){
     // shown during the bite and hidden again once it has faded.
     const f=$('flash');clearTimeout(f.hideT);f.hidden=false;f.classList.add('on');
     setTimeout(()=>f.classList.remove('on'),60);f.hideT=setTimeout(()=>{f.hidden=true;},450);
-    spawn(tx().chomp,P.x,P.y-50,'t-bang');chomp();    say(S.random?'randomBite':'bite',cat.name);
+    spawn(tx().chomp,P.x,P.y-100,'t-bang'); /* above the fingertips, so the hand doesn't cover it */chomp();    say(S.random?'randomBite':'bite',cat.name);
   }else{
     stats.dodges++;spawn(tx().snap,200,130,'t-grr');whoosh();
     say('dodge');
